@@ -72,22 +72,22 @@ jobs:
           $setup = Get-ChildItem "src-tauri/target/release/bundle/nsis/Folio_*_x64-setup.exe" | Select-Object -First 1
           $exe = Get-Item "src-tauri/target/release/Folio.exe"
 
-          $notes = @'
-纸墨写作台（Folio）是一款温润纸感、轻量化本地 Markdown 桌面写作与笔记应用，专注于清爽排版与流畅的本地文件体验。
-
-## 主要功能
-
-- **类 Typora 混合实时预览**：已成型标题自动隐藏 `#`，光标移入行内语法就近显灰标记，支持独立 KaTeX 数学公式、Mermaid 流程图与代码块语法高亮。
-- **表格可视化原地编辑**：点击单元格原地编辑而不退回原始管道符源码，支持 `Tab` / `Enter` 快捷切换、自动新增行与对齐/插删行列操作栏。
-- **顶部格式与插入工具栏**：一键切换正文/标题、加粗斜体引用列表、6×6 网格可视化插表以及插入链接、图片、公式块、流程图与分割线。
-- **本地工作区与效率工具**：支持单文件打开、`Ctrl+V` 剪贴板截图及拖拽图片归档至 `./assets/`、文档内查找替换（`Ctrl+F` / `Ctrl+H`）、最近打开与 `Ctrl+P` 快速跳转。
-- **桌面端完善体验**：支持自动保存、外部修改冲突检测、Windows 单实例接管、`.md` / `.markdown` / `.mdx` 文件关联、退出未保存提醒与窗口状态记忆。
-
-## 下载说明
-
-- **Windows 安装程序**：`__SETUP_NAME__`（推荐使用，当前用户静默安装目录）
-- **免安装单文件版**：`__EXE_NAME__`
-'@.Replace("__SETUP_NAME__", $setup.Name).Replace("__EXE_NAME__", $exe.Name)
+          $notes = @(
+            '纸墨写作台（Folio）是一款温润纸感、轻量化本地 Markdown 桌面写作与笔记应用，专注于清爽排版与流畅的本地文件体验。',
+            '',
+            '## 主要功能',
+            '',
+            '- **类 Typora 混合实时预览**：已成型标题自动隐藏 `#`，光标移入行内语法就近显灰标记，支持独立 KaTeX 数学公式、Mermaid 流程图与代码块语法高亮。',
+            '- **表格可视化原地编辑**：点击单元格原地编辑而不退回原始管道符源码，支持 `Tab` / `Enter` 快捷切换、自动新增行与对齐/插删行列操作栏。',
+            '- **顶部格式与插入工具栏**：一键切换正文/标题、加粗斜体引用列表、6×6 网格可视化插表以及插入链接、图片、公式块、流程图与分割线。',
+            '- **本地工作区与效率工具**：支持单文件打开、`Ctrl+V` 剪贴板截图及拖拽图片归档至 `./assets/`、文档内查找替换（`Ctrl+F` / `Ctrl+H`）、最近打开与 `Ctrl+P` 快速跳转。',
+            '- **桌面端完善体验**：支持自动保存、外部修改冲突检测、Windows 单实例接管、`.md` / `.markdown` / `.mdx` 文件关联、退出未保存提醒与窗口状态记忆。',
+            '',
+            '## 下载说明',
+            '',
+            ('- **Windows 安装程序**：`{0}`（推荐使用，当前用户静默安装目录）' -f $setup.Name),
+            ('- **免安装单文件版**：`{0}`' -f $exe.Name)
+          ) -join "`n"
 
           $notesPath = Join-Path $env:RUNNER_TEMP "release-notes.md"
           [System.IO.File]::WriteAllText($notesPath, $notes, [System.Text.UTF8Encoding]::new($false))
